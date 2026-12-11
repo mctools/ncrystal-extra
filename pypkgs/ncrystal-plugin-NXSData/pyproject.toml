@@ -1,0 +1,18 @@
+[project]
+name = "ncrystal-plugin-NXSData"
+description = "The .nxs data files of the former nxslib plugin."
+version = "0.0.1"
+dependencies = [ "ncrystal-pypluginmgr>=0.0.5" ]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+]
+
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-data]
+"*" = ["*.nxs"]
