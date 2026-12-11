@@ -64,6 +64,10 @@ def check_copies():
                            reporoot.joinpath('pypkgs',
                                              'ncrystal-plugin-UraniumOxideData',
                                              'LICENSE' ) )
+    check_identical_files( reporoot.joinpath('LICENSE'),
+                           reporoot.joinpath('pypkgs',
+                                             'ncrystal-plugin-NXSData',
+                                             'LICENSE' ) )
 
 
 

@@ -30,6 +30,9 @@ jobs:
     - name: Install plugins
       run: pip install ./src/pypkgs/ncrystal-plugin-UraniumOxideData
 
+    - name: Install plugins
+      run: pip install ./src/pypkgs/ncrystal-plugin-NXSData
+
     - name: Install ncrystal
       run: pip install "ncrystal-python>=3.9.87" "ncrystal-core>=3.9.87"
     #FIXME: Update to simply:
@@ -52,3 +55,22 @@ jobs:
 
     - name: Use UraniumOxideData data file explicitly
       run: nctool -d 'plugins::UraniumOxideData/UO2_sg225_UraniumOxide_vdos900K.ncmat'
+
+    - name: Check if NCrystal can load .nxs files (from 4.4.7)
+      id: nxs
+      shell: python
+      run: |
+        import os
+        import NCrystal
+        ok = NCrystal.version_num >= 4004007
+        print(f'NCrystal {NCrystal.__version__}: .nxs support: {ok}')
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+            f.write(f"supported={'yes' if ok else 'no'}\n")
+
+    - name: Verify NXSData plugin loading
+      if: steps.nxs.outputs.supported == 'yes'
+      run: ncrystal-pluginmanager --test NXSData
+
+    - name: Use NXSData data file explicitly
+      if: steps.nxs.outputs.supported == 'yes'
+      run: nctool -d 'plugins::NXSData/Al_sg225.nxs'
